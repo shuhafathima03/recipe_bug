@@ -1,0 +1,34 @@
+recipes = {
+    "Tomato Rice": ["rice", "tomato", "onion", "spices"],
+    "Veg Sandwich": ["bread", "tomato", "cucumber", "cheese"],
+    "Egg Curry": ["egg", "tomato", "onion", "spices"],
+    "Lemon Rice": ["rice", "lemon", "spices"],
+    "Maggi Noodles": ["noodles", "water", "spices"],
+    "Fruit Salad": ["apple", "banana", "milk", "sugar"]
+}
+
+print("🍳 Welcome to Recipe Recommender (buggy edition v4 — tough error)!")
+
+user_input = input("Enter the ingredients you have (comma-separated):\n👉 ").lower()
+
+
+user_ingredients = [it.strip().title() for it in user_input.split(",") if it.strip()]
+
+possible_recipes = []
+
+for recipe, ingredients in recipes.items():
+    
+    cleaned_ingredients = ingredients[:]
+
+    
+    if not all(i in user_ingredients for i in cleaned_ingredients):
+        continue  
+
+    possible_recipes.append(recipe)
+
+print("\n🔎 Based on your ingredients, you can cook:")
+if possible_recipes:
+    for r in possible_recipes:
+        print("✅", r)
+else:
+    print("❌ Sorry, no full recipe match found.")
